@@ -1,0 +1,82 @@
+[
+  {
+    "en": "Sword of Mana",
+    "ar": "سيف المانا",
+    "max_length": 35
+  },
+  {
+    "en": "Mana Tree",
+    "ar": "شجرة المانا",
+    "max_length": 35
+  },
+  {
+    "en": "Mana Clan",
+    "ar": "عشيرة المانا",
+    "max_length": 35
+  },
+  {
+    "en": "Gemma Knight",
+    "ar": "فارس جيما",
+    "max_length": 35
+  },
+  {
+    "en": "Dark Lord",
+    "ar": "سيد الظلام",
+    "max_length": 35
+  },
+  {
+    "en": "Goddess",
+    "ar": "الإلهة",
+    "max_length": 35
+  },
+  {
+    "en": "Mavole",
+    "ar": "مافول",
+    "max_length": 35
+  },
+  {
+    "en": "Lucre",
+    "ar": "لوكر",
+    "max_length": 15
+  },
+  {
+    "en": "Wisp",
+    "ar": "ويسب",
+    "max_length": 12
+  },
+  {
+    "en": "Shade",
+    "ar": "شيد",
+    "max_length": 12
+  },
+  {
+    "en": "Luna",
+    "ar": "لونا",
+    "max_length": 12
+  },
+  {
+    "en": "Salamander",
+    "ar": "سالاماندر",
+    "max_length": 12
+  },
+  {
+    "en": "Undine",
+    "ar": "أوندين",
+    "max_length": 12
+  },
+  {
+    "en": "Dryad",
+    "ar": "درياد",
+    "max_length": 12
+  },
+  {
+    "en": "Jinn",
+    "ar": "جين",
+    "max_length": 12
+  },
+  {
+    "en": "Gnome",
+    "ar": "غنوم",
+    "max_length": 12
+  }
+]

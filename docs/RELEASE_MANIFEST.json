@@ -1,0 +1,68 @@
+{
+  "project": "gamebozza — Sword of Mana Arabic",
+  "brand": "gamebozza",
+  "platform": "Game Boy Advance (GBA)",
+  "version": "1.0.0",
+  "release_status": "FINAL",
+  "project_status": "CLOSED",
+  "release_date": "2026-12-17",
+  "gba_header": {
+    "title": "SWORD OF MAN",
+    "game_code": "AVSE",
+    "maker": "01",
+    "checksum": "0x81",
+    "valid": true
+  },
+  "distribution_format": "BPS Patch (apply to clean USA/Australia ROM)",
+  "base_rom_required": {
+    "file": "Sword of Mana (USA, Australia).gba",
+    "size_bytes": 16777216,
+    "crc32": "7f1eac75",
+    "sha1": "a7ff0b4482c7c3b19467af37c3e277321cd9f1cd",
+    "sha256": "767d6139a8d5a9c79514384e77b6c651d31dc86036c6fee05b9ae64697c251b7"
+  },
+  "artifacts": {
+    "release_rom": {
+      "file": "Sword_of_Mana_Arabic_gamebozza_v1.0.0.gba",
+      "size_bytes": 33554432,
+      "crc32": "63e068e3",
+      "sha1": "452755d7aec5cf8e074108a17bfe4a20dbec6f3d",
+      "sha256": "b8b8ac0d6b73b92323cca0a99644f64e3aad4ea878e01a140d682f1ed9546fe8"
+    },
+    "dev_rom": {
+      "file": "Sword_of_Mana_Arabic_gamebozza_DEV_v1.0.0.gba",
+      "size_bytes": 33554432,
+      "crc32": "4f94b334",
+      "sha1": "4fef0410e37a6e97f32dfad78a69f5a38f51b1f1",
+      "sha256": "27fd64ecbb5b5bcf3cc83de4c0c0b1456359150adb472e619aae691c1cc148b4"
+    },
+    "bps_patch": {
+      "file": "Sword_of_Mana_Arabic_gamebozza_v1.0.0.bps",
+      "size_bytes": 562739,
+      "crc32": "2144df1c",
+      "sha1": "767235eea4486eff8118f3a8d94ddda6093e7bab",
+      "sha256": "573f31895251056c2be11a06cfb206363972f66f66c08805f0225a1af965e069"
+    }
+  },
+  "dev_release_isolation_diff_bytes": 1814,
+  "localization_metrics": {
+    "dialogues_total_non_blank": 4335,
+    "dialogues_blank_preserved": 37,
+    "dialogues_integrated": 4335,
+    "dialogues_context_reviewed_batches": 18,
+    "dialogues_humanized": 3161,
+    "dialogues_vwf_reflowed": 2829,
+    "dialogues_vwf_median_px": 99.0,
+    "dialogues_vwf_max_prose_px": 133,
+    "menus_integrated": 1841,
+    "system_segments_integrated": 81,
+    "graphical_assets_localized": 33,
+    "arabic_glyphs_vwf": 132,
+    "regression_tests": "PASS (0 errors, strict VWF pixel-width gate enabled)"
+  },
+  "accepted_limitations": [
+    "Name Entry keyboard intentionally kept in English (0xE7BB62) for save-file compatibility and engine stability.",
+    "Verified on mGBA emulator; NOT yet physically tested on original GBA hardware.",
+    "Internal Map Warp in DEV is not implemented; DEV provides interactive Debug Menu + Dialogue Override (0x08003E9E -> 0x083714C4) + mGBA Lua automation."
+  ]
+}

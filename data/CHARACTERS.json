@@ -1,0 +1,206 @@
+[
+  {
+    "en": "Hero",
+    "ar": "{HERO}",
+    "gender": "M",
+    "role": "Protagonist (Boy route)"
+  },
+  {
+    "en": "Heroine",
+    "ar": "{HEROINE}",
+    "gender": "F",
+    "role": "Protagonist (Girl route)"
+  },
+  {
+    "en": "Bogard",
+    "ar": "بوغارد",
+    "gender": "M",
+    "role": "Gemma Knight mentor"
+  },
+  {
+    "en": "Cibba",
+    "ar": "سيبا",
+    "gender": "M",
+    "role": "Sage of Wendel"
+  },
+  {
+    "en": "Dark Lord",
+    "ar": "سيد الظلام",
+    "gender": "M",
+    "role": "Ruler of Granz Empire (Stroud)"
+  },
+  {
+    "en": "Stroud",
+    "ar": "سترود",
+    "gender": "M",
+    "role": "Dark Lord's true name"
+  },
+  {
+    "en": "Julius",
+    "ar": "جوليوس",
+    "gender": "M",
+    "role": "Last heir of Vandole, main antagonist"
+  },
+  {
+    "en": "Julius's Shadow",
+    "ar": "ظل جوليوس",
+    "gender": "M",
+    "role": "Manifestation of Julius"
+  },
+  {
+    "en": "Vandole",
+    "ar": "فاندول",
+    "gender": "M",
+    "role": "Ancient emperor"
+  },
+  {
+    "en": "Amanda",
+    "ar": "أماندا",
+    "gender": "F",
+    "role": "Thief/ally from Jadd, Lester's sister"
+  },
+  {
+    "en": "Lester",
+    "ar": "ليستر",
+    "gender": "M",
+    "role": "Bard from Jadd, Amanda's brother"
+  },
+  {
+    "en": "Willy",
+    "ar": "ويلي",
+    "gender": "M",
+    "role": "Hero's fellow gladiator friend"
+  },
+  {
+    "en": "Devius",
+    "ar": "ديفيوس",
+    "gender": "M",
+    "role": "Lord of Jadd, Dark Lord's half-brother"
+  },
+  {
+    "en": "Medusa",
+    "ar": "ميدوسا",
+    "gender": "F",
+    "role": "Gorgon boss"
+  },
+  {
+    "en": "Isabella",
+    "ar": "إيزابيلا",
+    "gender": "F",
+    "role": "Lady of Vinquette Hall"
+  },
+  {
+    "en": "Count Lee",
+    "ar": "الكونت لي",
+    "gender": "M",
+    "role": "Vampire lord of Vinquette Hall"
+  },
+  {
+    "en": "Niccolo",
+    "ar": "نيكولو",
+    "gender": "M",
+    "role": "Traveling merchant"
+  },
+  {
+    "en": "Watts",
+    "ar": "واتس",
+    "gender": "M",
+    "role": "Dwarf blacksmith"
+  },
+  {
+    "en": "Marshall",
+    "ar": "مارشال",
+    "gender": "M",
+    "role": "Golem ally"
+  },
+  {
+    "en": "King Lorimar",
+    "ar": "ملك لوريمار",
+    "gender": "M",
+    "role": "Ruler of Lorimar"
+  },
+  {
+    "en": "Grande Drashe",
+    "ar": "غراندي دراش",
+    "gender": "M",
+    "role": "Wendel NPC"
+  },
+  {
+    "en": "Ebony Butler",
+    "ar": "خادم إيبوني",
+    "gender": "M",
+    "role": "Vinquette Hall butler"
+  },
+  {
+    "en": "Ivory Butler",
+    "ar": "خادم أيفوري",
+    "gender": "M",
+    "role": "Vinquette Hall butler"
+  },
+  {
+    "en": "Consul's Wife",
+    "ar": "زوجة القنصل",
+    "gender": "F",
+    "role": "Jadd NPC"
+  },
+  {
+    "en": "Dudbear",
+    "ar": "دودبير",
+    "gender": "M",
+    "role": "Dudbear creature"
+  },
+  {
+    "en": "Jahari",
+    "ar": "جاهاري",
+    "gender": "M",
+    "role": "NPC"
+  },
+  {
+    "en": "Prof. Bomb",
+    "ar": "البروفيسور بومب",
+    "gender": "M",
+    "role": "Inventor"
+  },
+  {
+    "en": "Dohel",
+    "ar": "دوهل",
+    "gender": "M",
+    "role": "Dwarf NPC"
+  },
+  {
+    "en": "Priscilla",
+    "ar": "بريسيلا",
+    "gender": "F",
+    "role": "NPC"
+  },
+  {
+    "en": "Primera",
+    "ar": "بريميرا",
+    "gender": "F",
+    "role": "NPC"
+  },
+  {
+    "en": "Denton",
+    "ar": "دينتون",
+    "gender": "M",
+    "role": "NPC"
+  },
+  {
+    "en": "Kaseem",
+    "ar": "كاسيم",
+    "gender": "M",
+    "role": "NPC"
+  },
+  {
+    "en": "Blassie the Third",
+    "ar": "بلاسي الثالث",
+    "gender": "M",
+    "role": "NPC"
+  },
+  {
+    "en": "Badra",
+    "ar": "بادرا",
+    "gender": "F",
+    "role": "NPC"
+  }
+]

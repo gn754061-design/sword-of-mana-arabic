@@ -1,0 +1,11 @@
+# Never commit copyrighted ROMs, saves, or temporary build files
+*.gba
+*.GBA
+*.sav
+*.ss*
+*.zip
+*.7z
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

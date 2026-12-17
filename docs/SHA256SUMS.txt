@@ -1,0 +1,4 @@
+b8b8ac0d6b73b92323cca0a99644f64e3aad4ea878e01a140d682f1ed9546fe8  Sword_of_Mana_Arabic_gamebozza_v1.0.0.gba
+27fd64ecbb5b5bcf3cc83de4c0c0b1456359150adb472e619aae691c1cc148b4  Sword_of_Mana_Arabic_gamebozza_DEV_v1.0.0.gba
+573f31895251056c2be11a06cfb206363972f66f66c08805f0225a1af965e069  Sword_of_Mana_Arabic_gamebozza_v1.0.0.bps
+767d6139a8d5a9c79514384e77b6c651d31dc86036c6fee05b9ae64697c251b7  Sword of Mana (USA, Australia).gba  # Base ROM (not distributed)
