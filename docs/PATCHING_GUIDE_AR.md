@@ -16,5 +16,5 @@
 3. اختر ملف الروم الأصلي `Sword of Mana (USA, Australia).gba`.
 4. احفظ الروم الناتج باسم `Sword_of_Mana_Arabic_gamebozza_v1.0.0.gba`.
 5. **(اختياري للتحقق):** تأكد أن بصمة `SHA256` للروم الناتج تطابق:
-   `b8b8ac0d6b73b92323cca0a99644f64e3aad4ea878e01a140d682f1ed9546fe8`
+   `5911a6c21df217016a4826779622dca0fe0b290c540ccec1f8017affa5e97a5c`
 6. شغّل الروم على محاكي **mGBA** (الموصى به).

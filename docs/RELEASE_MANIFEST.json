@@ -25,23 +25,23 @@
     "release_rom": {
       "file": "Sword_of_Mana_Arabic_gamebozza_v1.0.0.gba",
       "size_bytes": 33554432,
-      "crc32": "63e068e3",
-      "sha1": "452755d7aec5cf8e074108a17bfe4a20dbec6f3d",
-      "sha256": "b8b8ac0d6b73b92323cca0a99644f64e3aad4ea878e01a140d682f1ed9546fe8"
+      "crc32": "dd26044c",
+      "sha1": "da24edfb2ff1f42ea0188371f1e9eee594061d50",
+      "sha256": "5911a6c21df217016a4826779622dca0fe0b290c540ccec1f8017affa5e97a5c"
     },
     "dev_rom": {
       "file": "Sword_of_Mana_Arabic_gamebozza_DEV_v1.0.0.gba",
       "size_bytes": 33554432,
-      "crc32": "4f94b334",
-      "sha1": "4fef0410e37a6e97f32dfad78a69f5a38f51b1f1",
-      "sha256": "27fd64ecbb5b5bcf3cc83de4c0c0b1456359150adb472e619aae691c1cc148b4"
+      "crc32": "f152df9b",
+      "sha1": "ba3256e34329c697d50bcdf41b92ad2fc23d07d6",
+      "sha256": "326c0d6889200792871aa3e37d96052ca9b9101a047a9df9fe8947da2502e150"
     },
     "bps_patch": {
       "file": "Sword_of_Mana_Arabic_gamebozza_v1.0.0.bps",
-      "size_bytes": 562739,
+      "size_bytes": 578959,
       "crc32": "2144df1c",
-      "sha1": "767235eea4486eff8118f3a8d94ddda6093e7bab",
-      "sha256": "573f31895251056c2be11a06cfb206363972f66f66c08805f0225a1af965e069"
+      "sha1": "d989cb5997762754f4ec1bde4cc1c7b743daea35",
+      "sha256": "9a20384aaef3af41419a1f2540e29d2e077c7d6bab3a0336b3c651f7d6a505ff"
     }
   },
   "dev_release_isolation_diff_bytes": 1814,
@@ -54,11 +54,12 @@
     "dialogues_vwf_reflowed": 2829,
     "dialogues_vwf_median_px": 99.0,
     "dialogues_vwf_max_prose_px": 133,
-    "menus_integrated": 1841,
+    "menus_integrated": 2380,
     "system_segments_integrated": 81,
     "graphical_assets_localized": 33,
     "arabic_glyphs_vwf": 132,
-    "regression_tests": "PASS (0 errors, strict VWF pixel-width gate enabled)"
+    "regression_tests": "PASS (0 errors, strict VWF pixel-width gate enabled)",
+    "area_locations_translated_tb43": 539
   },
   "accepted_limitations": [
     "Name Entry keyboard intentionally kept in English (0xE7BB62) for save-file compatibility and engine stability.",

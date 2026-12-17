@@ -65,6 +65,43 @@ def _normalise_punct(line):
     return "".join(out)
 
 
+def _bidi_rtl_segment(seg, reshape, get_display):
+    """Apply reshape + forced-RTL BiDi on one segment without {CHOICE}/{RED}/PIN_END tokens."""
+    if not ARABIC_RE.search(seg):
+        return seg
+    tokens = TOKEN_RE.findall(seg)
+    if len(tokens) > MAX_TOKENS_PER_LINE:
+        raise ValueError(f"too many tokens in line: {seg!r}")
+    placeholders = {}
+    counter = iter(range(PUA_START, PUA_START + len(tokens)))
+
+    def stash(m):
+        ph = chr(next(counter))
+        placeholders[ph] = m.group(0)
+        return ph
+
+    protected = TOKEN_RE.sub(stash, seg)
+    # Force base_dir='R' so PUA placeholders ({HERO}/{HEROINE}/{ACTOR2}) never
+    # flip paragraph direction to LTR and move trailing !, ؟, ،, . to the right.
+    visual = get_display(reshape(protected), base_dir="R")
+    out = []
+    seen = set()
+    for c in visual:
+        if c in placeholders:
+            if c in seen:
+                raise ValueError(f"placeholder duplicated by bidi in {seg!r}")
+            seen.add(c)
+            out.append(placeholders[c])
+        elif PUA_START <= ord(c) < PUA_START + MAX_TOKENS_PER_LINE:
+            raise ValueError(f"unknown placeholder U+{ord(c):04X} in {seg!r}")
+        else:
+            out.append(c)
+    if seen != set(placeholders):
+        raise ValueError(f"token lost in bidi transform of {seg!r}: "
+                         f"{[placeholders[p] for p in placeholders if p not in seen]}")
+    return "".join(out)
+
+
 def prepare_line(line, reshape, get_display):
     """Transform one visual line (no '\n' inside)."""
     if not ARABIC_RE.search(line):
@@ -74,35 +111,25 @@ def prepare_line(line, reshape, get_display):
     if pinned:
         line = TOKEN_RE.sub(
             lambda m: "" if m.group(0) in PIN_END_TOKENS else m.group(0), line)
-    tokens = TOKEN_RE.findall(line)
-    if len(tokens) > MAX_TOKENS_PER_LINE:
-        raise ValueError(f"too many tokens in line: {line!r}")
-    placeholders = {}
-    counter = iter(range(PUA_START, PUA_START + len(tokens)))
 
-    def stash(m):
-        ph = chr(next(counter))
-        placeholders[ph] = m.group(0)
-        return ph
+    # Preserve leading {RED} stream color-open token at visual start
+    red_prefix = ""
+    if line.startswith("{RED}"):
+        red_prefix = "{RED}"
+        line = line[len("{RED}"):]
 
-    protected = TOKEN_RE.sub(stash, line)
-    visual = get_display(reshape(protected))
-    out = []
-    seen = set()
-    for c in visual:
-        if c in placeholders:
-            if c in seen:
-                raise ValueError(f"placeholder duplicated by bidi in {line!r}")
-            seen.add(c)
-            out.append(placeholders[c])
-        elif PUA_START <= ord(c) < PUA_START + MAX_TOKENS_PER_LINE:
-            raise ValueError(f"unknown placeholder U+{ord(c):04X} in {line!r}")
-        else:
-            out.append(c)
-    if seen != set(placeholders):
-        raise ValueError(f"token lost in bidi transform of {line!r}: "
-                         f"{[placeholders[p] for p in placeholders if p not in seen]}")
-    return "".join(out) + "".join(pinned)
+    # Preserve {CHOICE} cursor columns in exact left-to-right order while making
+    # each choice's Arabic body strict RTL (so trailing !, ؟, . sit on the LEFT).
+    if "{CHOICE}" in line:
+        parts = line.split("{CHOICE}")
+        rebuilt = [_bidi_rtl_segment(parts[0], reshape, get_display)]
+        for part in parts[1:]:
+            trail_spaces = len(part) - len(part.rstrip(" "))
+            core = part[: len(part) - trail_spaces] if trail_spaces else part
+            rebuilt.append("{CHOICE}" + _bidi_rtl_segment(core, reshape, get_display) + (" " * trail_spaces))
+        return red_prefix + "".join(rebuilt) + "".join(pinned)
+
+    return red_prefix + _bidi_rtl_segment(line, reshape, get_display) + "".join(pinned)
 
 
 def prepare_arabic_for_game(text, reshape=None, get_display=None):

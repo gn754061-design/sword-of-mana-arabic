@@ -56,17 +56,22 @@ def test_bidi_and_tokens():
     assert lines1[1].endswith("{A}"), f"A misplaced: {lines1[1]!r}"
     assert lines1[2].endswith("{END_COLOR}"), f"END_COLOR misplaced: {lines1[2]!r}"
 
-    s2 = "{HERO}:\n {CHOICE}نعم\n {CHOICE}لا{END_CHOICES}"
+    s2 = "{HERO}:\n {CHOICE}للانتقام لوالدي!\n {CHOICE}نعم؟{END_CHOICES}"
     v2 = arabic_text.prepare_arabic_for_game(s2)
     lines2 = v2.split("\n")
     assert lines2[0] == "{HERO}:"
-    assert "{CHOICE}" in lines2[1]
-    assert lines2[2].endswith("{END_CHOICES}"), f"END_CHOICES misplaced: {lines2[2]!r}"
+    assert lines2[1].startswith(" {CHOICE}!"), f"CHOICE '!' not on LEFT: {lines2[1]!r}"
+    assert lines2[2].startswith(" {CHOICE}؟") and lines2[2].endswith("{END_CHOICES}"), f"CHOICE '؟' or END_CHOICES misplaced: {lines2[2]!r}"
+
+    # {HERO} inline in Arabic RTL question keeps {HERO} on RIGHT and '؟' on LEFT
+    s2b = "{HERO} هل أنت بخير؟"
+    v2b = arabic_text.prepare_arabic_for_game(s2b)
+    assert v2b.startswith("؟") and v2b.endswith("{HERO}"), f"RTL HERO/؟ order wrong: {v2b!r}"
 
     # Numbers and Latin islands preserved inside Arabic
     s3 = "حصلت على 1000 قطعة Lucre و 50 HP؟"
     v3 = arabic_text.prepare_arabic_for_game(s3)
-    assert "1000" in v3 and "Lucre" in v3 and "50" in v3 and "HP" in v3 and "؟" in v3
+    assert "1000" in v3 and "Lucre" in v3 and "50" in v3 and "HP" in v3 and v3.startswith("؟"), f"mixed RTL order wrong: {v3!r}"
 
     # English-only line identity
     en = "{HERO}:\nPlease tell me, adventurer.{A}"
@@ -130,7 +135,14 @@ def test_full_corpus_encoding():
             if "{END_COLOR}" in vln:
                 assert vln.endswith("{END_COLOR}"), f"END_COLOR not at line end in {eid}: {vln!r}"
 
-    # Validate every menu string
+    # Verify zero unintended 'عبد' and Save prompt updated
+    for eid_check, txt_check in ar_dlg.items():
+        if ("عبد" in txt_check or "عبيد" in txt_check or "عبودية" in txt_check):
+            assert ("عبد الله" in txt_check or "معبد" in txt_check), f"unintended عبد in dialogue {eid_check}"
+    assert "هل تريد تخزين لعبتك؟" in ar_dlg[1893], "ID 1893 save prompt mismatch"
+
+    # Validate every menu string (including unlocked sub-table 43 area names)
+    assert "43" in ar_menus and len([v for v in ar_menus["43"].values() if v]) >= 530, "tb=43 area names missing"
     n_m = 0
     for tb, entries in ar_menus.items():
         for idx, text in entries.items():

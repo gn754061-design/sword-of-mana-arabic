@@ -134,6 +134,24 @@ def _load_gs_rooyin():
         glyphs[gkey] = padded_rows
         widths[gkey] = new_w
 
+    # Replace tiny Rooyin '؟' with bold 8px-tall Arabic question mark (mirror of ROM '?')
+    # so it matches Sword of Mana's bold '?' / '!' weight and unmistakably faces RTL.
+    glyphs[("؟", "iso")] = [
+        "................",
+        "..#####.........",
+        ".##...##........",
+        ".##...##........",
+        ".##.............",
+        "...#............",
+        "...#............",
+        "................",
+        "...#............",
+        "..###...........",
+        "...#............",
+        "................",
+    ]
+    widths[("؟", "iso")] = 9
+
     assert clipped_total == 0, f"Unexpected clipped pixels in Rooyin conversion: {clipped_total}"
     return glyphs, widths
 
